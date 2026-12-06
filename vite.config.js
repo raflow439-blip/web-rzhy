@@ -1,10 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-
-// Proxy dev: browser hanya kenal /api milik panel sendiri.
-// Timeout dibuat panjang (4 menit) supaya request reaction tidak diputus duluan.
 export default defineConfig({
   plugins: [react()],
+  base: "./",
   server: {
     proxy: {
       "/api": {
